@@ -1,0 +1,391 @@
+# 🎯 Loyalty Cards - Система карт лояльности
+
+> Современная полнофункциональная платформа для создания и управления программами лояльности для ресторанов и магазинов в России
+
+[![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
+[![React](https://img.shields.io/badge/React-18.2-61DAFB?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.2-3178C6?logo=typescript)](https://www.typescriptlang.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql)](https://www.postgresql.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+## ✨ Особенности
+
+### 🚀 Для бизнеса
+- **Гибкие программы лояльности** - баллы, кешбэк, скидки, уровни, штампы
+- **Аналитика и отчетность** - детальная статистика продаж и поведения клиентов
+- **Интеграция платежей** - ЮKassa, Sber Pay, Tinkoff
+- **Мультибизнес** - управление несколькими точками из одного аккаунта
+- **Настройка без кода** - интуитивный интерфейс для создания программ
+
+### 💳 Для клиентов
+- **Цифровые карты** - все карты в одном приложении
+- **QR-коды** - быстрое сканирование на кассе
+- **Push-уведомления** - о начислениях, акциях и бонусах
+- **История операций** - полная прозрачность начислений
+- **Мобильное приложение** - iOS и Android (PWA)
+
+### 🛡️ Безопасность
+- **JWT аутентификация** - защищенная авторизация
+- **Шифрование данных** - SSL/TLS, хеширование паролей
+- **GDPR совместимость** - защита персональных данных
+- **Аудит операций** - логирование всех действий
+
+## 🏗️ Архитектура
+
+### Backend (ASP.NET Core 8)
+```
+src/
+├── LoyaltyCards.API/              # Web API, контроллеры
+├── LoyaltyCards.Application/       # Бизнес-логика, DTOs, интерфейсы
+├── LoyaltyCards.Domain/           # Модели данных, enums
+└── LoyaltyCards.Infrastructure/   # EF Core, репозитории, сервисы
+```
+
+### Frontend (React + TypeScript)
+```
+frontend/
+├── src/
+│   ├── components/     # Переиспользуемые компоненты
+│   ├── pages/         # Страницы приложения
+│   ├── services/      # API клиент
+│   ├── stores/        # Zustand хранилища
+│   ├── types/         # TypeScript типы
+│   └── utils/         # Утилиты
+```
+
+### Технологический стек
+
+#### Backend
+- **Framework**: ASP.NET Core 8.0
+- **ORM**: Entity Framework Core 8.0
+- **Database**: PostgreSQL 16
+- **Cache**: Redis 7
+- **Authentication**: JWT (JSON Web Tokens)
+- **Logging**: Serilog
+- **API Docs**: Swagger/OpenAPI
+
+#### Frontend
+- **Framework**: React 18.2
+- **Language**: TypeScript 5.2
+- **Build Tool**: Vite 5.0
+- **Styling**: Tailwind CSS 3.4
+- **Animations**: Framer Motion 10
+- **State**: Zustand 4
+- **HTTP Client**: Axios
+- **Forms**: React Hook Form
+- **Icons**: Lucide React
+
+## 📦 Быстрый старт
+
+### Требования
+- Docker & Docker Compose
+- .NET 8.0 SDK (для разработки)
+- Node.js 20+ (для разработки)
+- PostgreSQL 16+ (опционально)
+
+### Установка с Docker (рекомендуется)
+
+1. **Клонировать репозиторий**
+```bash
+git clone https://github.com/your-username/loyalty-cards.git
+cd loyalty-cards
+```
+
+2. **Запустить все сервисы**
+```bash
+docker-compose up -d
+```
+
+3. **Приложение доступно по адресам:**
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:5000
+- Swagger UI: http://localhost:5000/swagger
+
+### Разработка без Docker
+
+#### Backend
+
+1. **Установить зависимости**
+```bash
+cd src/LoyaltyCards.API
+dotnet restore
+```
+
+2. **Настроить базу данных**
+```bash
+# Обновить строку подключения в appsettings.Development.json
+dotnet ef database update
+```
+
+3. **Запустить API**
+```bash
+dotnet run
+```
+
+#### Frontend
+
+1. **Установить зависимости**
+```bash
+cd frontend
+npm install
+```
+
+2. **Запустить dev сервер**
+```bash
+npm run dev
+```
+
+## 🔧 Конфигурация
+
+### Переменные окружения Backend
+
+Создайте `appsettings.Production.json`:
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=postgres;Database=loyaltycards;Username=user;Password=pass",
+    "Redis": "redis:6379"
+  },
+  "JwtSettings": {
+    "SecretKey": "your-secret-key-min-256-bits",
+    "Issuer": "LoyaltyCards",
+    "Audience": "LoyaltyCardsUsers",
+    "ExpirationDays": 7
+  }
+}
+```
+
+### Переменные окружения Frontend
+
+Создайте `.env.production`:
+
+```env
+VITE_API_URL=https://api.yourdomain.com
+```
+
+## 📊 База данных
+
+### Основные таблицы
+
+- **Users** - пользователи (клиенты, владельцы, админы)
+- **Businesses** - бизнесы (рестораны, магазины)
+- **LoyaltyPrograms** - программы лояльности
+- **LoyaltyCards** - карты лояльности
+- **Transactions** - транзакции (начисление/списание баллов)
+- **Payments** - платежи и подписки
+
+### Миграции
+
+```bash
+# Создать новую миграцию
+dotnet ef migrations add MigrationName
+
+# Применить миграции
+dotnet ef database update
+
+# Откатить миграцию
+dotnet ef database update PreviousMigration
+```
+
+## 🎨 Дизайн система
+
+### Цветовая палитра
+- **Primary**: Blue (#0ea5e9 - #082f49)
+- **Accent**: Purple (#d946ef - #4a044e)
+- **Success**: Green
+- **Warning**: Orange
+- **Error**: Red
+
+### Компоненты
+- Glassmorphism эффекты
+- Градиенты
+- Плавные анимации (Framer Motion)
+- Адаптивный дизайн (Mobile-first)
+
+## 🔐 Безопасность
+
+### Реализованные меры
+- ✅ Хеширование паролей (SHA256)
+- ✅ JWT токены с истечением срока
+- ✅ CORS политики
+- ✅ SQL Injection защита (EF Core)
+- ✅ XSS защита (React)
+- ✅ HTTPS only
+- ✅ Валидация входных данных
+- ✅ Логирование действий
+
+### Рекомендации для production
+- Использовать сильные пароли и секретные ключи
+- Настроить SSL сертификаты
+- Включить rate limiting
+- Настроить firewall
+- Регулярные бэкапы базы данных
+- Мониторинг и алерты
+
+## 📱 API Документация
+
+### Основные endpoints
+
+#### Authentication
+```http
+POST /api/auth/register  # Регистрация
+POST /api/auth/login     # Вход
+```
+
+#### Business
+```http
+GET    /api/business          # Список всех бизнесов
+GET    /api/business/{id}     # Получить бизнес
+POST   /api/business          # Создать бизнес
+GET    /api/business/my       # Мои бизнесы
+```
+
+#### Loyalty Cards
+```http
+GET    /api/loyaltycard      # Мои карты
+GET    /api/loyaltycard/{id} # Получить карту
+POST   /api/loyaltycard      # Создать карту
+```
+
+Полная документация доступна в Swagger UI: http://localhost:5000/swagger
+
+## 🚀 Развертывание
+
+### Production на VPS
+
+1. **Подготовка сервера**
+```bash
+# Установить Docker
+curl -fsSL https://get.docker.com | sh
+
+# Клонировать репозиторий
+git clone https://github.com/your-username/loyalty-cards.git
+cd loyalty-cards
+```
+
+2. **Настроить переменные окружения**
+```bash
+# Обновить docker-compose.yml
+# Обновить appsettings.Production.json
+```
+
+3. **Запустить приложение**
+```bash
+docker-compose -f docker-compose.production.yml up -d
+```
+
+4. **Настроить Nginx reverse proxy**
+```nginx
+server {
+    listen 80;
+    server_name yourdomain.com;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    location /api {
+        proxy_pass http://localhost:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}
+```
+
+5. **Настроить SSL (Let's Encrypt)**
+```bash
+certbot --nginx -d yourdomain.com
+```
+
+## 🧪 Тестирование
+
+```bash
+# Backend тесты
+cd src/LoyaltyCards.Tests
+dotnet test
+
+# Frontend тесты
+cd frontend
+npm test
+```
+
+## 📈 Мониторинг
+
+### Логи
+
+Backend логи доступны в:
+- Console (для Docker)
+- `logs/` директория
+
+Frontend логи:
+- Browser DevTools Console
+
+### Метрики
+
+Рекомендуемые инструменты:
+- **Application**: Application Insights / Prometheus
+- **Infrastructure**: Grafana
+- **Uptime**: UptimeRobot
+
+## 🤝 Вклад в проект
+
+Мы приветствуем вклад в проект!
+
+1. Fork репозитория
+2. Создайте feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit изменения (`git commit -m 'Add AmazingFeature'`)
+4. Push в branch (`git push origin feature/AmazingFeature`)
+5. Откройте Pull Request
+
+## 📝 Лицензия
+
+Этот проект лицензирован под MIT License - см. [LICENSE](LICENSE) для деталей.
+
+## 👥 Команда
+
+- **Backend**: C# / ASP.NET Core
+- **Frontend**: React / TypeScript
+- **Database**: PostgreSQL / Redis
+- **DevOps**: Docker / CI/CD
+
+## 📞 Поддержка
+
+- 📧 Email: support@loyaltycards.ru
+- 💬 Telegram: @loyaltycards_support
+- 🐛 Issues: [GitHub Issues](https://github.com/your-username/loyalty-cards/issues)
+- 📖 Docs: [Documentation](https://docs.loyaltycards.ru)
+
+## 🗺️ Roadmap
+
+### v1.0 (Текущая версия)
+- ✅ Базовая функциональность
+- ✅ JWT аутентификация
+- ✅ Управление бизнесами
+- ✅ Карты лояльности
+- ✅ Транзакции
+- ✅ Современный UI/UX
+
+### v1.1 (В разработке)
+- 🔄 Интеграция платежных систем
+- 🔄 SMS/Email уведомления
+- 🔄 Продвинутая аналитика
+- 🔄 Мобильное приложение (PWA)
+
+### v2.0 (Планируется)
+- 📱 Native мобильные приложения
+- 🤖 AI рекомендации
+- 🌍 Мультиязычность
+- 🎁 Геймификация
+- 📊 Business Intelligence
+- 🔗 API для партнеров
+
+## ⭐ Star History
+
+Если проект вам понравился, поставьте звезду на GitHub!
+
+---
+
+**Made with ❤️ in Russia | 2025**
