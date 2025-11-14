@@ -12,15 +12,20 @@ import {
   Settings,
   TrendingUp,
   Gift,
-  Star
+  Star,
+  Leaf,
+  Bot
 } from 'lucide-react';
 import { useAuthStore } from '../stores/authStore';
 import { loyaltyCardService, type LoyaltyCard } from '../services/api';
 import { toast } from 'sonner';
 import QRCode from 'qrcode.react';
 import TransactionHistory from '../components/features/TransactionHistory';
+import { AIRecommendations } from '../components/features/AIRecommendations';
+import { GreenPointsDashboard } from '../components/features/GreenPointsDashboard';
+import { AddToWalletButton } from '../components/features/AddToWalletButton';
 
-type Tab = 'cards' | 'history' | 'profile';
+type Tab = 'cards' | 'history' | 'profile' | 'ai' | 'green';
 
 const ImprovedDashboard = () => {
   const { user, logout, isAuthenticated } = useAuthStore();
@@ -60,6 +65,8 @@ const ImprovedDashboard = () => {
 
   const tabs = [
     { id: 'cards', label: 'Мои карты', icon: <CreditCard className="w-5 h-5" /> },
+    { id: 'ai', label: 'AI Советы 💜', icon: <Bot className="w-5 h-5" /> },
+    { id: 'green', label: 'Green Points', icon: <Leaf className="w-5 h-5" /> },
     { id: 'history', label: 'История', icon: <History className="w-5 h-5" /> },
     { id: 'profile', label: 'Профиль', icon: <UserIcon className="w-5 h-5" /> },
   ];
@@ -281,6 +288,18 @@ const ImprovedDashboard = () => {
           </div>
         )}
 
+        {activeTab === 'ai' && (
+          <div>
+            <AIRecommendations />
+          </div>
+        )}
+
+        {activeTab === 'green' && (
+          <div>
+            <GreenPointsDashboard />
+          </div>
+        )}
+
         {activeTab === 'history' && (
           <div>
             <h2 className="text-2xl font-bold mb-6">История операций</h2>
@@ -381,6 +400,11 @@ const ImprovedDashboard = () => {
             <div className="text-3xl font-black gradient-text mb-6">
               {selectedCard.currentPoints.toLocaleString()} баллов
             </div>
+
+            <div className="space-y-3 mb-4">
+              <AddToWalletButton cardId={selectedCard.id} variant="button" />
+            </div>
+
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}

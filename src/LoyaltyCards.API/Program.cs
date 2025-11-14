@@ -67,6 +67,11 @@ builder.Services.AddScoped<IBusinessService, BusinessService>();
 builder.Services.AddScoped<ILoyaltyCardService, LoyaltyCardService>();
 builder.Services.AddScoped<ITransactionService, TransactionService>();
 
+// Инновационные сервисы 2025 💜
+builder.Services.AddScoped<IWalletService, WalletService>();
+builder.Services.AddScoped<IAIRecommendationService, AIRecommendationService>();
+builder.Services.AddScoped<IGreenPointsService, GreenPointsService>();
+
 // Настройка Redis (опционально)
 var redisConnection = builder.Configuration.GetConnectionString("Redis");
 if (!string.IsNullOrEmpty(redisConnection))

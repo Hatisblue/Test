@@ -74,4 +74,75 @@ export const loyaltyCardService = {
   },
 };
 
+export const transactionService = {
+  getMy: async (): Promise<any[]> => {
+    const { data } = await api.get('/transaction');
+    return data;
+  },
+
+  getByCard: async (cardId: string): Promise<any[]> => {
+    const { data } = await api.get(`/transaction/card/${cardId}`);
+    return data;
+  },
+
+  create: async (transactionData: {
+    loyaltyCardId: string;
+    type: number;
+    amount: number;
+    description?: string;
+  }): Promise<any> => {
+    const { data } = await api.post('/transaction', transactionData);
+    return data;
+  },
+};
+
+export const walletService = {
+  addToAppleWallet: async (cardId: string): Promise<any> => {
+    const { data } = await api.post(`/wallet/apple/${cardId}`);
+    return data;
+  },
+
+  addToGoogleWallet: async (cardId: string): Promise<any> => {
+    const { data } = await api.post(`/wallet/google/${cardId}`);
+    return data;
+  },
+
+  addToWallet: async (cardId: string, walletType: string): Promise<any> => {
+    const { data } = await api.post('/wallet/add', {
+      loyaltyCardId: cardId,
+      walletType,
+    });
+    return data;
+  },
+};
+
+export const aiRecommendationService = {
+  getRecommendations: async (): Promise<any[]> => {
+    const { data } = await api.get('/airecommendations');
+    return data;
+  },
+
+  getByType: async (type: string): Promise<any[]> => {
+    const { data } = await api.get(`/airecommendations/${type}`);
+    return data;
+  },
+};
+
+export const greenPointsService = {
+  getGreenPoints: async (): Promise<any> => {
+    const { data } = await api.get('/greenpoints');
+    return data;
+  },
+
+  getAchievements: async (): Promise<any[]> => {
+    const { data } = await api.get('/greenpoints/achievements');
+    return data;
+  },
+
+  calculateBonus: async (transactionId: string): Promise<any> => {
+    const { data } = await api.get(`/greenpoints/bonus/${transactionId}`);
+    return data;
+  },
+};
+
 export default api;
