@@ -65,6 +65,7 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IBusinessService, BusinessService>();
 builder.Services.AddScoped<ILoyaltyCardService, LoyaltyCardService>();
+builder.Services.AddScoped<ITransactionService, TransactionService>();
 
 // Настройка Redis (опционально)
 var redisConnection = builder.Configuration.GetConnectionString("Redis");
