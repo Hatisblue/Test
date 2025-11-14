@@ -145,4 +145,36 @@ export const greenPointsService = {
   },
 };
 
+export const referralService = {
+  getMyCode: async (): Promise<any> => {
+    const { data } = await api.get('/referral/my-code');
+    return data;
+  },
+
+  getStatistics: async (): Promise<any> => {
+    const { data } = await api.get('/referral/statistics');
+    return data;
+  },
+
+  applyCode: async (code: string, userId: string): Promise<any> => {
+    const { data } = await api.post('/referral/apply', { code, userId });
+    return data;
+  },
+};
+
+export const securityService = {
+  getAuditTrail: async (from?: Date, to?: Date): Promise<any> => {
+    const params = new URLSearchParams();
+    if (from) params.append('from', from.toISOString());
+    if (to) params.append('to', to.toISOString());
+    const { data } = await api.get(`/security/audit-trail?${params.toString()}`);
+    return data;
+  },
+
+  getAccountSecurity: async (): Promise<any> => {
+    const { data } = await api.get('/security/account-security');
+    return data;
+  },
+};
+
 export default api;

@@ -2,6 +2,7 @@ using LoyaltyCards.Application.Interfaces;
 using LoyaltyCards.Infrastructure.Data;
 using LoyaltyCards.Infrastructure.Repositories;
 using LoyaltyCards.Infrastructure.Services;
+using LoyaltyCards.API.Middleware;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -71,6 +72,11 @@ builder.Services.AddScoped<ITransactionService, TransactionService>();
 builder.Services.AddScoped<IWalletService, WalletService>();
 builder.Services.AddScoped<IAIRecommendationService, AIRecommendationService>();
 builder.Services.AddScoped<IGreenPointsService, GreenPointsService>();
+
+// Безопасность и конкурентные преимущества 🛡️
+builder.Services.AddScoped<IAntiFraudService, AntiFraudService>();
+builder.Services.AddScoped<IReferralService, ReferralService>();
+builder.Services.AddScoped<IAuditLoggingService, AuditLoggingService>();
 
 // Настройка Redis (опционально)
 var redisConnection = builder.Configuration.GetConnectionString("Redis");
@@ -155,6 +161,10 @@ if (app.Environment.IsDevelopment())
 
 app.UseCors("AllowAll");
 app.UseHttpsRedirection();
+
+// Безопасность: Rate Limiting для защиты от DDoS
+app.UseRateLimiting();
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

@@ -24,8 +24,9 @@ import TransactionHistory from '../components/features/TransactionHistory';
 import { AIRecommendations } from '../components/features/AIRecommendations';
 import { GreenPointsDashboard } from '../components/features/GreenPointsDashboard';
 import { AddToWalletButton } from '../components/features/AddToWalletButton';
+import { ReferralProgram } from '../components/features/ReferralProgram';
 
-type Tab = 'cards' | 'history' | 'profile' | 'ai' | 'green';
+type Tab = 'cards' | 'history' | 'profile' | 'ai' | 'green' | 'referral';
 
 const ImprovedDashboard = () => {
   const { user, logout, isAuthenticated } = useAuthStore();
@@ -67,6 +68,7 @@ const ImprovedDashboard = () => {
     { id: 'cards', label: 'Мои карты', icon: <CreditCard className="w-5 h-5" /> },
     { id: 'ai', label: 'AI Советы 💜', icon: <Bot className="w-5 h-5" /> },
     { id: 'green', label: 'Green Points', icon: <Leaf className="w-5 h-5" /> },
+    { id: 'referral', label: 'Приведи друга 🎁', icon: <Gift className="w-5 h-5" /> },
     { id: 'history', label: 'История', icon: <History className="w-5 h-5" /> },
     { id: 'profile', label: 'Профиль', icon: <UserIcon className="w-5 h-5" /> },
   ];
@@ -297,6 +299,12 @@ const ImprovedDashboard = () => {
         {activeTab === 'green' && (
           <div>
             <GreenPointsDashboard />
+          </div>
+        )}
+
+        {activeTab === 'referral' && (
+          <div>
+            <ReferralProgram />
           </div>
         )}
 
